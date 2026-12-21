@@ -6,9 +6,14 @@
 //
 
 import SwiftUI
+import UserNotifications
 
 @main
 struct PetroApp: App {
+    init() {
+        UNUserNotificationCenter.current().delegate = NotificationPresentationDelegate.shared
+    }
+
     var body: some Scene {
         WindowGroup {
             ContentView()

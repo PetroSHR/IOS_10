@@ -4,6 +4,7 @@ struct ContentView: View {
     @StateObject private var viewModel = JokeViewModel()
     @StateObject private var favorites = FavoritesStore()
     @StateObject private var settings = AppSettingsStore()
+    @StateObject private var notifications = NotificationManager()
     @State private var activeSheet: AppSheet?
 
     var body: some View {
@@ -83,6 +84,7 @@ struct ContentView: View {
         .task {
             await viewModel.loadCategories()
             await viewModel.loadJoke()
+            await notifications.restoreSchedule()
         }
         .sheet(item: $activeSheet) { sheet in
             switch sheet {
@@ -91,7 +93,7 @@ struct ContentView: View {
                     .presentationDetents([.medium, .large])
                     .presentationDragIndicator(.visible)
             case .settings:
-                SettingsView(settings: settings)
+                SettingsView(settings: settings, notifications: notifications)
                     .presentationDetents([.medium, .large])
                     .presentationDragIndicator(.visible)
             }

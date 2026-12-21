@@ -1,8 +1,12 @@
 import SwiftUI
+import UIKit
 
 struct SettingsView: View {
     @ObservedObject var settings: AppSettingsStore
+    @ObservedObject var notifications: NotificationManager
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.openURL) private var openURL
+    @Environment(\.scenePhase) private var scenePhase
 
     var body: some View {
         NavigationStack {
@@ -32,17 +36,79 @@ struct SettingsView: View {
                         .padding(.vertical, 8)
                 }
 
+                Section("Локальні сповіщення") {
+                    Text(notifications.permissionDescription)
+                        .font(.footnote)
+                        .foregroundStyle(.secondary)
+
+                    Picker("Інтервал", selection: $notifications.intervalMinutes) {
+                        ForEach(NotificationManager.intervalOptions, id: \.self) { minutes in
+                            Text("Кожні \(minutes) хв")
+                                .tag(minutes)
+                        }
+                    }
+                    .onChange(of: notifications.intervalMinutes) { _, minutes in
+                        Task {
+                            await notifications.updateInterval(minutes)
+                        }
+                    }
+
+                    Button {
+                        if notifications.isEnabled {
+                            notifications.stop()
+                        } else {
+                            Task {
+                                await notifications.requestPermissionAndStart()
+                            }
+                        }
+                    } label: {
+                        Label(
+                            notifications.isEnabled
+                                ? "Вимкнути нагадування"
+                                : "Увімкнути нагадування",
+                            systemImage: notifications.isEnabled
+                                ? "bell.slash"
+                                : "bell.badge"
+                        )
+                    }
+
+                    if notifications.permissionStatus == .denied {
+                        Button("Відкрити налаштування iPhone") {
+                            guard let url = URL(string: UIApplication.openSettingsURLString) else {
+                                return
+                            }
+                            openURL(url)
+                        }
+                    }
+
+                    if let message = notifications.message {
+                        Text(message)
+                            .font(.footnote)
+                            .foregroundStyle(.secondary)
+                    }
+                }
+
                 Section {
-                    Text("Вибрані параметри зберігаються автоматично та застосовуються під час наступного запуску.")
+                    Text("Параметри вигляду застосовуються одразу та зберігаються для наступного запуску.")
                         .font(.footnote)
                         .foregroundStyle(.secondary)
                 }
             }
+            .tint(settings.accent.color)
             .navigationTitle("Налаштування")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .topBarTrailing) {
                     Button("Готово") { dismiss() }
+                }
+            }
+            .task {
+                await notifications.refreshPermissionStatus()
+            }
+            .onChange(of: scenePhase) { _, phase in
+                guard phase == .active else { return }
+                Task {
+                    await notifications.refreshPermissionStatus()
                 }
             }
         }
