@@ -19,6 +19,7 @@
 		A1951578306F7EFB009AEB4C /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = A1951577306F7EFB009AEB4C /* Assets.xcassets */; };
 		A195157B306F7EFB009AEB4C /* Preview Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = A195157A306F7EFB009AEB4C /* Preview Assets.xcassets */; };
 		E8500001306F7EFB009AEB4C /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = E8500002306F7EFB009AEB4C /* Localizable.xcstrings */; };
+		F9000001306F7EFB009AEB4C /* SystemResources.swift in Sources */ = {isa = PBXBuildFile; fileRef = F9000002306F7EFB009AEB4C /* SystemResources.swift */; };
 		A1951585306F7EFB009AEB4C /* PetroTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1951584306F7EFB009AEB4C /* PetroTests.swift */; };
 		A195158F306F7EFB009AEB4C /* PetroUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A195158E306F7EFB009AEB4C /* PetroUITests.swift */; };
 		A1951591306F7EFB009AEB4C /* PetroUITestsLaunchTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1951590306F7EFB009AEB4C /* PetroUITestsLaunchTests.swift */; };
@@ -55,6 +56,7 @@
 		A1951577306F7EFB009AEB4C /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		A195157A306F7EFB009AEB4C /* Preview Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = "Preview Assets.xcassets"; sourceTree = "<group>"; };
 		E8500002306F7EFB009AEB4C /* Localizable.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = Localizable.xcstrings; sourceTree = "<group>"; };
+		F9000002306F7EFB009AEB4C /* SystemResources.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SystemResources.swift; sourceTree = "<group>"; };
 		A1951580306F7EFB009AEB4C /* PetroTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = PetroTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		A1951584306F7EFB009AEB4C /* PetroTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PetroTests.swift; sourceTree = "<group>"; };
 		A195158A306F7EFB009AEB4C /* PetroUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = PetroUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -119,6 +121,7 @@
 				B650000B306F7EF9009AEB4C /* AppSettingsStore.swift */,
 				B650000C306F7EF9009AEB4C /* SettingsView.swift */,
 				D6500002306F7EF9009AEB4C /* NotificationManager.swift */,
+				F9000002306F7EFB009AEB4C /* SystemResources.swift */,
 				E8500002306F7EFB009AEB4C /* Localizable.xcstrings */,
 				A1951577306F7EFB009AEB4C /* Assets.xcassets */,
 				A1951579306F7EFB009AEB4C /* Preview Content */,
@@ -292,6 +295,7 @@
 				B6500009306F7EF9009AEB4C /* AppSettingsStore.swift in Sources */,
 				B650000A306F7EF9009AEB4C /* SettingsView.swift in Sources */,
 				D6500001306F7EF9009AEB4C /* NotificationManager.swift in Sources */,
+				F9000001306F7EFB009AEB4C /* SystemResources.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -457,6 +461,7 @@
 				DEVELOPMENT_ASSET_PATHS = "\"Petro/Preview Content\"";
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_NSCalendarsWriteOnlyAccessUsageDescription = "Додаток додає вибраний факт до календаря як нагадування.";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
@@ -485,6 +490,7 @@
 				DEVELOPMENT_ASSET_PATHS = "\"Petro/Preview Content\"";
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_NSCalendarsWriteOnlyAccessUsageDescription = "Додаток додає вибраний факт до календаря як нагадування.";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;

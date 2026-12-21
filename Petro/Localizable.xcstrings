@@ -570,6 +570,186 @@
           }
         }
       }
+    },
+    "Додати до календаря": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "value": "Add to Calendar",
+            "state": "translated"
+          }
+        }
+      }
+    },
+    "Надіслати email": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "value": "Send Email",
+            "state": "translated"
+          }
+        }
+      }
+    },
+    "Факт про Чака Норріса": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "value": "Chuck Norris fact",
+            "state": "translated"
+          }
+        }
+      }
+    },
+    "Факт з API Chuck Norris:": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "value": "Fact from Chuck Norris API:",
+            "state": "translated"
+          }
+        }
+      }
+    },
+    "Створено": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "value": "Created at",
+            "state": "translated"
+          }
+        }
+      }
+    },
+    "Джерело: Chuck Norris API": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "value": "Source: Chuck Norris API",
+            "state": "translated"
+          }
+        }
+      }
+    },
+    "Не надано доступ до календаря.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "value": "Calendar access was not granted.",
+            "state": "translated"
+          }
+        }
+      }
+    },
+    "Немає доступного календаря для запису.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "value": "No writable calendar is available.",
+            "state": "translated"
+          }
+        }
+      }
+    },
+    "Не вдалося додати факт до календаря.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "value": "Could not add the fact to Calendar.",
+            "state": "translated"
+          }
+        }
+      }
+    },
+    "Факт для події": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "value": "Fact for the event",
+            "state": "translated"
+          }
+        }
+      }
+    },
+    "Час нагадування": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "value": "Reminder time",
+            "state": "translated"
+          }
+        }
+      }
+    },
+    "Дата й час": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "value": "Date and time",
+            "state": "translated"
+          }
+        }
+      }
+    },
+    "Факт буде додано до календаря як подію з нагадуванням.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "value": "The fact will be added to Calendar as a reminder event.",
+            "state": "translated"
+          }
+        }
+      }
+    },
+    "Нагадування про факт": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "value": "Fact reminder",
+            "state": "translated"
+          }
+        }
+      }
+    },
+    "Календар": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "value": "Calendar",
+            "state": "translated"
+          }
+        }
+      }
+    },
+    "Електронна пошта": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "value": "Email",
+            "state": "translated"
+          }
+        }
+      }
+    },
+    "Налаштуйте пошту, щоб надіслати факт.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "value": "Set up an email account to send this fact.",
+            "state": "translated"
+          }
+        }
+      }
+    },
+    "Гаразд": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "value": "OK",
+            "state": "translated"
+          }
+        }
+      }
     }
   },
   "version": "1.0"

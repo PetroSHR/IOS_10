@@ -1,4 +1,5 @@
 import SwiftUI
+import MessageUI
 
 struct ContentView: View {
     @StateObject private var viewModel = JokeViewModel()
@@ -6,6 +7,7 @@ struct ContentView: View {
     @StateObject private var settings = AppSettingsStore()
     @StateObject private var notifications = NotificationManager()
     @State private var activeSheet: AppSheet?
+    @State private var isShowingMailUnavailable = false
 
     var body: some View {
         ZStack {
@@ -39,6 +41,39 @@ struct ContentView: View {
                         }
                         .disabled(viewModel.isLoading)
                         .accessibilityIdentifier("newJokeButton")
+
+                        HStack(spacing: 12) {
+                            Button {
+                                activeSheet = .calendar
+                            } label: {
+                                Label("Додати до календаря", systemImage: "calendar.badge.plus")
+                                    .font(.subheadline.weight(.semibold))
+                                    .foregroundStyle(settings.accent.color)
+                                    .frame(maxWidth: .infinity)
+                                    .padding(.vertical, 12)
+                                    .background(Color.white.opacity(0.08))
+                                    .clipShape(RoundedRectangle(cornerRadius: 12))
+                            }
+                            .accessibilityIdentifier("addToCalendarButton")
+
+                            Button {
+                                if MFMailComposeViewController.canSendMail() {
+                                    activeSheet = .mail
+                                } else {
+                                    isShowingMailUnavailable = true
+                                }
+                            } label: {
+                                Label("Надіслати email", systemImage: "envelope")
+                                    .font(.subheadline.weight(.semibold))
+                                    .foregroundStyle(settings.accent.color)
+                                    .frame(maxWidth: .infinity)
+                                    .padding(.vertical, 12)
+                                    .background(Color.white.opacity(0.08))
+                                    .clipShape(RoundedRectangle(cornerRadius: 12))
+                            }
+                            .accessibilityIdentifier("sendFactEmailButton")
+                        }
+                        .disabled(viewModel.joke == nil || viewModel.isLoading)
 
                         HStack(spacing: 12) {
                             Button {
@@ -100,7 +135,28 @@ struct ContentView: View {
                 SettingsView(settings: settings, notifications: notifications)
                     .presentationDetents([.medium, .large])
                     .presentationDragIndicator(.visible)
+            case .calendar:
+                if let joke = viewModel.joke {
+                    CalendarReminderSheet(joke: joke)
+                        .presentationDetents([.medium, .large])
+                        .presentationDragIndicator(.visible)
+                }
+            case .mail:
+                if let joke = viewModel.joke {
+                    FactMailComposer(content: FactEmailContent(joke: joke)) { _ in
+                        activeSheet = nil
+                    }
+                    .ignoresSafeArea()
+                }
             }
+        }
+        .alert(
+            AppLanguage.localized("Електронна пошта"),
+            isPresented: $isShowingMailUnavailable
+        ) {
+            Button(AppLanguage.localized("Гаразд"), role: .cancel) {}
+        } message: {
+            Text(AppLanguage.localized("Налаштуйте пошту, щоб надіслати факт."))
         }
         .environment(\.locale, settings.language.locale)
     }
@@ -195,6 +251,8 @@ struct ContentView: View {
 private enum AppSheet: String, Identifiable {
     case favorites
     case settings
+    case calendar
+    case mail
 
     var id: String { rawValue }
 }
