@@ -17,6 +17,7 @@ struct SettingsView: View {
                             Text(language.title).tag(language)
                         }
                     }
+                    .accessibilityIdentifier("appLanguagePicker")
                 }
 
                 Section("Колір елементів") {

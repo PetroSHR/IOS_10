@@ -9,19 +9,25 @@ final class FavoritesStore: ObservableObject {
     private let fileManager: FileManager
     private let storageURL: URL?
 
-    init(fileManager: FileManager = .default) {
+    init(fileManager: FileManager = .default, storageURL: URL? = nil) {
         self.fileManager = fileManager
-        do {
-            let documentsURL = try fileManager.url(
-                for: .documentDirectory,
-                in: .userDomainMask,
-                appropriateFor: nil,
-                create: true
-            )
-            self.storageURL = documentsURL.appendingPathComponent("favorite-jokes.json")
-        } catch {
-            self.storageURL = nil
-            self.persistenceError = "Не вдалося підготувати локальне сховище фактів."
+        if let storageURL {
+            self.storageURL = storageURL
+        } else {
+            do {
+                let documentsURL = try fileManager.url(
+                    for: .documentDirectory,
+                    in: .userDomainMask,
+                    appropriateFor: nil,
+                    create: true
+                )
+                self.storageURL = documentsURL.appendingPathComponent(
+                    "favorite-jokes.json"
+                )
+            } catch {
+                self.storageURL = nil
+                self.persistenceError = "Не вдалося підготувати локальне сховище фактів."
+            }
         }
         load()
     }
