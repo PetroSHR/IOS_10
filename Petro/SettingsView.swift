@@ -11,6 +11,14 @@ struct SettingsView: View {
     var body: some View {
         NavigationStack {
             Form {
+                Section("Мова застосунку") {
+                    Picker("Мова застосунку", selection: $settings.language) {
+                        ForEach(AppLanguage.allCases) { language in
+                            Text(language.title).tag(language)
+                        }
+                    }
+                }
+
                 Section("Колір елементів") {
                     Picker("Акцентний колір", selection: $settings.accent) {
                         ForEach(AppAccent.allCases) { accent in
@@ -43,7 +51,7 @@ struct SettingsView: View {
 
                     Picker("Інтервал", selection: $notifications.intervalMinutes) {
                         ForEach(NotificationManager.intervalOptions, id: \.self) { minutes in
-                            Text("Кожні \(minutes) хв")
+                            Text(NotificationManager.intervalTitle(for: minutes))
                                 .tag(minutes)
                         }
                     }

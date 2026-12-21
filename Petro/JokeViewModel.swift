@@ -3,11 +3,12 @@ import Foundation
 
 @MainActor
 final class JokeViewModel: ObservableObject {
+    static let allCategoriesKey = "__all_categories__"
     private let service = JokeService()
 
     @Published private(set) var joke: Joke?
     @Published private(set) var categories: [String] = []
-    @Published var selectedCategory = "Усі категорії"
+    @Published var selectedCategory = "__all_categories__"
     @Published private(set) var isLoading = false
     @Published var errorMessage: String?
 
@@ -17,12 +18,14 @@ final class JokeViewModel: ObservableObject {
         errorMessage = nil
         defer { isLoading = false }
 
-        let category = selectedCategory == "Усі категорії" ? nil : selectedCategory
+        let category = selectedCategory == Self.allCategoriesKey ? nil : selectedCategory
 
         do {
             joke = try await service.fetchRandomJoke(category: category)
         } catch {
-            errorMessage = "Не вдалося отримати жарт. Перевірте інтернет і спробуйте ще раз."
+            errorMessage = AppLanguage.localized(
+                "Не вдалося отримати жарт. Перевірте інтернет і спробуйте ще раз."
+            )
         }
     }
 
@@ -30,7 +33,7 @@ final class JokeViewModel: ObservableObject {
         do {
             categories = try await service.fetchCategories()
         } catch {
-            errorMessage = "Не вдалося завантажити категорії."
+            errorMessage = AppLanguage.localized("Не вдалося завантажити категорії.")
         }
     }
 }

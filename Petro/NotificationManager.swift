@@ -6,6 +6,18 @@ import UserNotifications
 final class NotificationManager: ObservableObject {
     static let intervalOptions = [1, 5, 10, 15, 30, 60]
 
+    static func intervalTitle(for minutes: Int) -> String {
+        switch minutes {
+        case 1: AppLanguage.localized("Щохвилини")
+        case 5: AppLanguage.localized("Кожні 5 хвилин")
+        case 10: AppLanguage.localized("Кожні 10 хвилин")
+        case 15: AppLanguage.localized("Кожні 15 хвилин")
+        case 30: AppLanguage.localized("Кожні 30 хвилин")
+        case 60: AppLanguage.localized("Щогодини")
+        default: AppLanguage.localized("Кожні 15 хвилин")
+        }
+    }
+
     @Published var intervalMinutes: Int
     @Published private(set) var permissionStatus: UNAuthorizationStatus = .notDetermined
     @Published private(set) var isEnabled: Bool
@@ -32,17 +44,17 @@ final class NotificationManager: ObservableObject {
     var permissionDescription: String {
         switch permissionStatus {
         case .notDetermined:
-            "Дозвіл на сповіщення ще не запитано."
+            AppLanguage.localized("Дозвіл на сповіщення ще не запитано.")
         case .denied:
-            "Сповіщення заборонені в налаштуваннях iPhone."
+            AppLanguage.localized("Сповіщення заборонені в налаштуваннях iPhone.")
         case .authorized:
-            "Дозвіл на сповіщення надано."
+            AppLanguage.localized("Дозвіл на сповіщення надано.")
         case .provisional:
-            "Дозволено тихі сповіщення."
+            AppLanguage.localized("Дозволено тихі сповіщення.")
         case .ephemeral:
-            "Сповіщення дозволені тимчасово."
+            AppLanguage.localized("Сповіщення дозволені тимчасово.")
         @unknown default:
-            "Статус дозволу на сповіщення невідомий."
+            AppLanguage.localized("Статус дозволу на сповіщення невідомий.")
         }
     }
 
@@ -72,7 +84,9 @@ final class NotificationManager: ObservableObject {
             isEnabled = false
             defaults.set(false, forKey: Self.enabledKey)
             if permissionStatus == .denied {
-                message = "Щоб отримувати нагадування, дозвольте сповіщення в налаштуваннях iPhone."
+                message = AppLanguage.localized(
+                    "Щоб отримувати нагадування, дозвольте сповіщення в налаштуваннях iPhone."
+                )
             }
             return
         }
@@ -104,13 +118,13 @@ final class NotificationManager: ObservableObject {
                 guard granted else {
                     isEnabled = false
                     defaults.set(false, forKey: Self.enabledKey)
-                    message = "Дозвіл не надано. Нагадування не заплановано."
+                    message = AppLanguage.localized("Дозвіл не надано. Нагадування не заплановано.")
                     return
                 }
             } catch {
                 isEnabled = false
                 defaults.set(false, forKey: Self.enabledKey)
-                message = "Не вдалося запросити дозвіл на сповіщення."
+                message = AppLanguage.localized("Не вдалося запросити дозвіл на сповіщення.")
                 return
             }
         }
@@ -118,7 +132,9 @@ final class NotificationManager: ObservableObject {
         guard canSendNotifications else {
             isEnabled = false
             defaults.set(false, forKey: Self.enabledKey)
-            message = "Нагадування вимкнені. Дозвольте сповіщення в налаштуваннях iPhone."
+            message = AppLanguage.localized(
+                "Нагадування вимкнені. Дозвольте сповіщення в налаштуваннях iPhone."
+            )
             return
         }
 
@@ -130,20 +146,20 @@ final class NotificationManager: ObservableObject {
         defaults.set(false, forKey: Self.enabledKey)
         // Reusing the identifier replaces the old timer when its interval changes.
         center.removePendingNotificationRequests(withIdentifiers: [notificationID])
-        message = "Нагадування вимкнено."
+        message = AppLanguage.localized("Нагадування вимкнено.")
     }
 
     private func scheduleReminder() async {
         guard canSendNotifications else {
             isEnabled = false
             defaults.set(false, forKey: Self.enabledKey)
-            message = "Немає дозволу на сповіщення. Нагадування не заплановано."
+            message = AppLanguage.localized("Немає дозволу на сповіщення. Нагадування не заплановано.")
             return
         }
 
         let content = UNMutableNotificationContent()
-        content.title = "Chuck Norris Facts"
-        content.body = "Час отримати новий факт про Чака Норріса!"
+        content.title = AppLanguage.localized("Chuck Norris Facts")
+        content.body = AppLanguage.localized("Час отримати новий факт про Чака Норріса!")
         content.sound = .default
 
         let seconds = TimeInterval(max(intervalMinutes, 1) * 60)
@@ -164,11 +180,11 @@ final class NotificationManager: ObservableObject {
             isEnabled = true
             defaults.set(true, forKey: Self.enabledKey)
             defaults.set(intervalMinutes, forKey: Self.intervalKey)
-            message = "Нагадування заплановано кожні \(intervalMinutes) хв."
+            message = AppLanguage.localized("Нагадування заплановано.")
         } catch {
             isEnabled = false
             defaults.set(false, forKey: Self.enabledKey)
-            message = "Не вдалося запланувати локальне сповіщення."
+            message = AppLanguage.localized("Не вдалося запланувати локальне сповіщення.")
         }
     }
 }

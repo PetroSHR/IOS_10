@@ -44,13 +44,17 @@ struct ContentView: View {
                             Button {
                                 activeSheet = .favorites
                             } label: {
-                                Label("Обране (\(favorites.jokes.count))", systemImage: "heart")
-                                    .font(.subheadline.weight(.semibold))
-                                    .foregroundStyle(settings.accent.color)
-                                    .frame(maxWidth: .infinity)
-                                    .padding(.vertical, 12)
-                                    .background(Color.white.opacity(0.08))
-                                    .clipShape(RoundedRectangle(cornerRadius: 12))
+                                HStack(spacing: 6) {
+                                    Image(systemName: "heart")
+                                    Text("Обране")
+                                    Text(favorites.jokes.count, format: .number)
+                                }
+                                .font(.subheadline.weight(.semibold))
+                                .foregroundStyle(settings.accent.color)
+                                .frame(maxWidth: .infinity)
+                                .padding(.vertical, 12)
+                                .background(Color.white.opacity(0.08))
+                                .clipShape(RoundedRectangle(cornerRadius: 12))
                             }
                             .accessibilityIdentifier("favoritesButton")
 
@@ -98,6 +102,7 @@ struct ContentView: View {
                     .presentationDragIndicator(.visible)
             }
         }
+        .environment(\.locale, settings.language.locale)
     }
 
     private var header: some View {
@@ -166,7 +171,7 @@ struct ContentView: View {
 
             Picker("Категорія", selection: $viewModel.selectedCategory) {
                 Text("Усі категорії")
-                    .tag("Усі категорії")
+                    .tag(JokeViewModel.allCategoriesKey)
 
                 ForEach(viewModel.categories, id: \.self) { category in
                     Text(category.capitalized)
@@ -239,3 +244,4 @@ private struct FavoritesView: View {
 #Preview {
     ContentView()
 }
+
